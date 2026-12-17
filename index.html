@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よてメモカレンダー｜Androidの予定管理・使い方ガイド</title>
+  <meta name="description" content="予定とメモ、買い物リストをひとつに。よてメモカレンダーの月間・一覧表示、チェック項目、ウィジェット、通知、機種変更時のバックアップと復元の使い方を画面例とともに紹介します。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="images/app.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.2C9.4 4.1 5.5 3.6 2 4.6v14c3.5-1 7.4-.5 10 1.6 2.6-2.1 6.5-2.6 10-1.6v-14c-3.5-1-7.4-.5-10 1.6Zm0 0v14"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="17" rx="3"/><path d="M7 2.5v4m10-4v4M3 10h18M8 14h.4M12 14h.4M16 14h.4M8 18h.4M12 18h.4"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M9 16l1-4L19 3a2.12 2.12 0 0 1 3 3l-9 9-4 1Zm8-11 3 3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="17" height="19" rx="3"/><path d="m7 8 1.6 1.6L11 6.8m-4 8.7 1.6 1.6 2.4-2.8M14 8.5h3m-3 7h3"/></symbol>
+    <symbol id="widget" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="7.5" height="7" rx="2"/><rect x="14" y="14" width="7.5" height="7" rx="2"/></symbol>
+    <symbol id="past" viewBox="0 0 24 24"><path d="M2 5v5h5M2.3 10a9.5 9.5 0 1 1 1.3 7M12 7v5l3 2"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0M3 18h18c-4-4-1-8-4-12-2.5-3-7.5-3-10 0-3 4 0 8-4 12Zm7 2.5a2.5 2.5 0 0 0 4 0"/></symbol>
+    <symbol id="template" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="13" height="15.5" rx="2.5"/><path d="M4 6H3.5V19a2 2 0 0 0 2 2h11M11 7h6m-6 4h4"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M10 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8l-2-2Zm2 5v7m-3-3 3 3 3-3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  </svg>
+  <a class="skip" href="#guide">使い方ガイドへ移動</a>
+  <header class="mast">
+    <div class="wrap menu">
+      <a class="brand" href="#top"><img src="images/app.png" width="44" height="44" alt="">よてメモカレンダー</a>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#bars"/></svg></button>
+      <nav aria-label="メインメニュー" id="links">
+        <a href="#guide">使い方ガイド</a><a href="#faq">よくある質問</a><a href="#news">更新情報</a>
+        <a class="contact-link" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="feature">
+      <div class="wrap intro">
+        <div class="hero-copy">
+          <h1 id="feature">予定も、メモも、<br><span>ひと目でわかる。</span></h1>
+          <p>月間と一覧をワンタップで切り替え。<br>買い物リストも今日の予定と一緒に。</p>
+          <div class="actions">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.satoko7.yotememo&amp;hl=ja&amp;gl=JP"><img width="646" height="250" src="images/google-play.png" alt="Google Play で手に入れよう"></a>
+            <a href="#guide" class="guide-link"><svg aria-hidden="true"><use href="#book"/></svg>使い方を見る</a>
+          </div>
+        </div>
+        <div class="phones">
+          <a class="device month" href="images/month.png" data-photo><img src="images/month.png" alt="月間表示の画面例を拡大" width="1080" height="2400"></a>
+          <a class="device list" href="images/list.png" data-photo><img src="images/list.png" alt="一覧表示の画面例を拡大" width="1080" height="2400"></a>
+        </div>
+      </div>
+    </section>
+    <section id="guide" class="wrap section">
+      <h2><svg aria-hidden="true"><use href="#book"/></svg>使い方ガイド</h2>
+      <div class="topics">
+        <a class="topic coral" href="#help-edit" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#edit"/></svg></span><span><b>予定の追加・編集</b><small>日付を選んで入力する</small></span>
+        </a>
+        <a class="topic blue" href="#help-cal" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#cal"/></svg></span><span><b>月間と一覧の切り替え</b><small>予定の見方を変える</small></span>
+        </a>
+        <a class="topic green" href="#help-check" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#check"/></svg></span><span><b>チェック項目の使い方</b><small>追加・保存・呼び出し</small></span>
+        </a>
+        <a class="topic violet" href="#help-widget" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#widget"/></svg></span><span><b>ウィジェットの設定</b><small>ホーム画面に表示する</small></span>
+        </a>
+        <a class="topic blue" href="#help-past" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#past"/></svg></span><span><b>過去の予定の整理</b><small>未完了の予定を見直す</small></span>
+        </a>
+        <a class="topic coral" href="#help-bell" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#bell"/></svg></span><span><b>アラームと通知</b><small>予定の前に知らせる</small></span>
+        </a>
+        <a class="topic violet" href="#help-template" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#template"/></svg></span><span><b>テンプレートの活用</b><small>同じ内容を何度も使う</small></span>
+        </a>
+        <a class="topic green" href="#help-save" data-guide>
+          <span class="symbol"><svg aria-hidden="true"><use href="#save"/></svg></span><span><b>バックアップと復元</b><small>機種変更で予定を移す</small></span>
+        </a>
+      </div>
+      <div class="manuals">
+        <article class="manual coral" id="help-edit">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#edit"/></svg></span>予定の追加・編集</h3>
+          <div class="instruction with-image">
+            <div>
+              <ol>
+                <li>月間カレンダーで日付を選び、右下の<b>「＋」</b>をタップします。</li>
+                <li>「Title」に予定の名前、「Memo」に持ち物などを入力します。時間はあとからでも設定できます。</li>
+                <li><b>「保存/更新」</b>を押します。保存した予定を変更するときは、予定を長押しして「編集」を選びます。</li>
+              </ol>
+              <p class="tip">ウィジェットから開いた「今日の予定」や日付の画面では、「＋新規追加」からその日の予定を作れます。</p>
+            </div>
+            <div class="examples">
+              <a href="images/edit.png" data-photo aria-label="タイトルとメモを入力した編集画面の例を拡大"><img src="images/edit.png" alt="タイトルとメモを入力した編集画面の例"></a>
+              <small>タップで画面例を拡大</small>
+            </div>
+          </div>
+        </article>
+        <article class="manual blue" id="help-cal">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#cal"/></svg></span>月間と一覧の切り替え</h3>
+          <div class="instruction with-image">
+            <div>
+              <ol>
+                <li>月間表示で日付をタップすると、その日の予定がカレンダーの下に表示されます。</li>
+                <li>画面上部の<b>リストのアイコン</b>を押すと一覧に切り替わります。上下にスクロールして日ごとの予定を確認できます。</li>
+                <li>同じ位置の<b>カレンダーのアイコン</b>で月間表示に戻ります。選んだ日付はそのままです。</li>
+              </ol>
+              <p class="tip">前の月へは右に、次の月へは左にスワイプ。月間表示で日付を長押しすると、その日の予定だけを開けます。</p>
+            </div>
+            <div class="examples">
+              <a href="images/list.png" data-photo aria-label="同じ日の予定を時間やメモと一緒に表示した一覧の例を拡大"><img src="images/list.png" alt="同じ日の予定を時間やメモと一緒に表示した一覧の例"></a>
+              <small>タップで画面例を拡大</small>
+            </div>
+          </div>
+        </article>
+        <article class="manual green" id="help-check">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#check"/></svg></span>チェック項目の使い方</h3>
+          <div class="instruction with-image">
+            <div>
+              <ol>
+                <li>編集画面の「Memo」の下で<b>「＋チェック項目」</b>をタップします。</li>
+                <li>「牛乳を買う」などの項目を入力して「追加」を押します。1項目50文字、1つの予定に50項目まで追加できます。</li>
+                <li>予定の<b>「保存/更新」</b>を押します。買い物中は一覧で予定を開き、買った品にチェックを入れます。</li>
+              </ol>
+              <h4>次回も使う項目を保存する</h4><p>項目の入力時に「追加して保存」を選び、保存先のカテゴリー名をタップします。初めてなら「新規追加」で名前を付けます。すでに入力した項目は、項目名を押して「変更して保存」を選びます。</p>
+              <h4>保存した項目を呼び出す</h4><p>「保存項目から追加」でカテゴリーを開き、使う項目を選んで「追加」を押します。未チェックで末尾に加わります。最後に予定を保存してください。</p>
+              <p class="tip">項目の完了と予定全体の完了は別です。編集画面では「≡」を上下にドラッグして項目を並べ替えられます。</p>
+            </div>
+            <div class="examples">
+              <a href="images/checklist.png" data-photo aria-label="買い物の予定に4項目を追加し、牛乳だけをチェックした例を拡大"><img src="images/checklist.png" alt="買い物の予定に4項目を追加し、牛乳だけをチェックした例"></a>
+              <small>タップで画面例を拡大</small>
+            </div>
+          </div>
+        </article>
+        <article class="manual violet" id="help-widget">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#widget"/></svg></span>ウィジェットの設定</h3>
+          <div class="instruction with-image">
+            <div>
+              <ol>
+                <li>アプリ右上の<b>「︙」（MENU）</b>から「ウィジェット設定」を開きます。</li>
+                <li><b>「ホーム画面に追加」</b>を押し、「今日の予定」または「月間カレンダー」から好みの色の画像を選びます。</li>
+                <li>ホーム画面の確認が出たら追加します。ウィジェットの歯車から、背景色や文字色、不透明度を変更できます。</li>
+              </ol>
+              <p class="tip">ウィジェットに表示されるのは未完了の予定です。予定や日付をタップすると、完了した予定も確認できます。</p>
+            </div>
+            <div class="examples">
+              <a href="images/widget.png" data-photo aria-label="「今日の予定」ウィジェットの表示例を拡大"><img src="images/widget.png" alt="「今日の予定」ウィジェットの表示例"></a>
+              <a href="images/month-widget.png" data-photo aria-label="「月間カレンダー」ウィジェットの表示例を拡大"><img src="images/month-widget.png" alt="「月間カレンダー」ウィジェットの表示例"></a>
+              <small>タップで画面例を拡大</small>
+            </div>
+          </div>
+        </article>
+        <article class="manual blue" id="help-past">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#past"/></svg></span>過去の予定の整理</h3>
+          <div class="instruction with-image">
+            <div>
+              <ol>
+                <li>画面上部の日付アイコンで「今日の予定」を開き、<b>「過去の予定」</b>を押します。</li>
+                <li>「未完了予定」から整理したい予定を選びます。日付の右にある丸でその日をまとめて選べます。</li>
+                <li><b>「完了にする」</b>を押します。選択をやめるときは「キャンセル」を押してください。</li>
+              </ol>
+              <p class="tip">チェックしただけでは完了になりません。元に戻したいときは「完了予定」で対象を選び、「未完了に戻す」を押します。</p>
+            </div>
+            <div class="examples">
+              <a href="images/past.png" data-photo aria-label="過去の未完了予定を2件選んだ例を拡大"><img src="images/past.png" alt="過去の未完了予定を2件選んだ例"></a>
+              <a href="images/today.png" data-photo aria-label="「今日の予定」左下にある「過去の予定」の位置を拡大"><img src="images/today.png" alt="「今日の予定」左下にある「過去の予定」の位置"></a>
+              <small>タップで画面例を拡大</small>
+            </div>
+          </div>
+        </article>
+        <article class="manual coral" id="help-bell">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#bell"/></svg></span>アラームと通知</h3>
+          <div class="instruction">
+            <div>
+              <ol>
+                <li>予定を長押しして<b>「通知設定・解除」</b>を選びます。</li>
+                <li>「アラームを設定」または「リマインダーを設定」を押します。例えば開始時刻の30分前なら「30分前」を選び、「設定」を押します。</li>
+                <li><b>「保存」</b>を押します。編集画面で設定した場合は「適用」を押し、予定を「保存/更新」してください。</li>
+              </ol>
+              <p class="tip">開始時刻を入力しただけでは通知されません。開始時刻のない予定は「通知日時を直接指定」で設定できます。</p>
+            </div>
+          </div>
+        </article>
+        <article class="manual violet" id="help-template">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#template"/></svg></span>テンプレートの活用</h3>
+          <div class="instruction">
+            <div>
+              <ol>
+                <li>予定を入力し、<b>「テンプレートにも保存／更新」</b>を選びます。</li>
+                <li>テンプレートに名前を付けて保存し、続けて予定を保存します。</li>
+                <li>次の予定を作るときに<b>「テンプレートから入力」</b>を選び、名前をタップします。必要な部分だけ変えて保存してください。</li>
+              </ol>
+              <h4>毎週の予定をまとめて作りたいときは</h4><p>「繰り返し設定」で終了日と繰り返すパターンを指定し、「OK」を押して予定を保存します。</p>
+              <p class="tip">チェック項目は未チェックで入ります。通知と繰り返しは引き継がれません。</p>
+            </div>
+          </div>
+        </article>
+        <article class="manual green" id="help-save">
+          <h3><span class="symbol"><svg aria-hidden="true"><use href="#save"/></svg></span>機種変更・バックアップ</h3>
+          <div class="instruction">
+            <div>
+              <ol>
+                <li>今の端末で画面右上の「︙」から<b>「データの保存・復元」</b>を開き、「バックアップを作成」でファイルを保存します。</li>
+                <li>そのファイルを新しい端末へコピーします。新しい端末で同じメニューを開き、「バックアップから復元」でファイルを選びます。</li>
+                <li>日付と件数を確認します。新しい端末の予定も残す場合は<b>「現在のデータに追加」</b>を選んで復元します。</li>
+              </ol>
+              <p class="tip">「現在のデータを置き換え」を選ぶと、今のデータが消えます。復元の前に移行先のデータもバックアップしてください。CSVファイルは復元に使えません。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section pale" id="faq">
+      <div class="wrap slim">
+        <h2>よくある質問</h2>
+        <details>
+          <summary>登録した予定を探すには？</summary>
+          <p>右上の「︙」から「保存データ一覧」を開きます。タイトルやメモに含まれる言葉、日付で検索できます。見つからない場合は「完了データ非表示」「過去データ非表示」を解除してください。</p>
+        </details>
+        <details>
+          <summary>起動時に今日の予定を開くには？</summary>
+          <p>画面上部の日付入りアイコンをタップし、「今日の予定」の右上で「起動時に表示」にチェックを入れてください。自動表示をやめる場合は、同じ場所のチェックを外します。</p>
+        </details>
+        <details>
+          <summary>通知が届かないときは？</summary>
+          <p>「︙」の「通知予定一覧」に該当の通知があるか確認してください。予定の時刻とは別に通知の設定が必要です。「通知設定を確認」で通知と正確なアラームの許可を確認し、「テスト通知」が使える場合は5秒後に通知が届くか試してください。</p>
+        </details>
+        <details>
+          <summary>ウィジェットに予定が出ません。</summary>
+          <p>ホーム画面には未完了の予定だけが表示されます。完了した予定は、ウィジェットをタップして開いた画面で確認できます。枠に収まらない場合は、ウィジェットを縦に広げてみてください。</p>
+        </details>
+        <details>
+          <summary>色やダークモードを変えるには？</summary>
+          <p>「︙」の「カラーモードを変更」でライトかダークを選びます。「カラーを変更」で、ライトは8色、ダークは5色から選べます。</p>
+        </details>
+      </div>
+    </section>
+    <section class="section slim wrap" id="news">
+      <h2>更新情報</h2>
+      <div class="update">
+        <div><time datetime="2026-12-12">2026年12月12日</time><b>バージョン 1.0.19</b></div>
+        <ul>
+          <li>「過去の予定」の画面が、予定の件数に合わせた高さになりました。</li>
+          <li>まとめて操作した後の表示を改善しました。同じタブを押しても選択とスクロール位置が保たれます。</li>
+          <li>チェック項目の追加など、アプリ内の使い方説明を見直しました。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="contact">
+      <div class="wrap slim">
+        <h2>お問い合わせ</h2>
+        <p>お困りのときは、機種名とAndroidのバージョン、<br class="wide">どの操作で何が起きたかをお知らせください。</p>
+        <a class="write" href="mailto:yotememo.support@gmail.com?subject=よてメモカレンダーのお問い合わせ"><svg aria-hidden="true"><use href="#mail"/></svg>サポートにメールする</a>
+        <small>氏名・住所・予定の内容は記入不要です。</small>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="images/app.png" width="32" height="32" alt="">よてメモカレンダー</a>
+    <a href="https://satkon7-cell.github.io/yotememo-privacy/">プライバシーポリシー</a>
+    <a href="app-ads.txt">app-ads.txt</a>
+  </footer>
+  <dialog id="manual-dialog" aria-labelledby="guide-title">
+    <button class="dismiss" aria-label="閉じる" type="button"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="reading"></div>
+  </dialog>
+  <dialog id="preview" aria-label="画面例の拡大表示">
+    <button class="dismiss" aria-label="拡大表示を閉じる" type="button"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>

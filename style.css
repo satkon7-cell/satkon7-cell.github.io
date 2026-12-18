@@ -80,6 +80,8 @@ summary::after {content:"";background:linear-gradient(currentColor,currentColor)
 details[open] summary::after {background-size:100% 2px,0 0}
 details p {margin:0 2.5rem 1.5rem;color:#354d63;line-height:1.95}
 .update {display:flex;gap:2.6rem;padding:0 1rem}
+.update + .update {margin-top:1.5rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.update a {display:inline-block;color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
 .update>div {flex:none}
 time {display:block;font-size:.92rem;color:var(--muted)}
 .update b {color:var(--blue)}
